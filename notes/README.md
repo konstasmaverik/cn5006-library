@@ -61,12 +61,5 @@ notes/
   indexes, so the database itself prevents two active reservations or two open loans for the same copy.
 - View `v_book_availability` returns each copy as `available`, `reserved` or `on_loan` (used by the catalogue).
 
-## Screenshots for the report
-Public page, register form (with validation errors), login form, member dashboard,
-librarian dashboard, Forbidden Action page — each on desktop and on mobile (DevTools device mode, 375px).
-
 ## Photos
-Put library photos (jpg/png/webp) in `prototype/pictures/photos/`. The first one (by file name) is the main
-home-page image, the rest appear in a small gallery. Use plain English file names, e.g. `1-reading-room.jpg`;
-the caption comes from `photo.reading-room` in `lang/el.php` and `lang/en.php` (or from the file name if there is no entry).
-Resize them to about 1600px wide first so the zip stays under 20MB.
+The four library photos in `prototype/pictures/photos/` were generated with an AI image tool.
