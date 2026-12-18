@@ -1,0 +1,45 @@
+erDiagram
+    ROLES ||--o{ USERS : "has role"
+    USERS ||--o{ RESERVATIONS : "reserves (member_id)"
+    BOOKS ||--o{ RESERVATIONS : "is reserved"
+    USERS ||--o{ LOANS : "borrows (member_id)"
+    USERS ||--o{ LOANS : "lends (librarian_id)"
+    BOOKS ||--o{ LOANS : "is loaned"
+    RESERVATIONS |o--o| LOANS : "fulfilled by"
+
+    ROLES { tinyint role_id PK
+            varchar role_name UK }
+    USERS { int user_id PK
+            varchar username UK
+            varchar email UK
+            varchar password_hash
+            tinyint role_id FK
+            datetime created_at
+            tinyint failed_logins
+            datetime locked_until }
+    BOOKS { int book_id PK
+            varchar title
+            varchar author
+            varchar isbn
+            varchar publisher
+            smallint publication_year
+            varchar category
+            text description
+            datetime created_at
+            datetime updated_at }
+    RESERVATIONS { int reservation_id PK
+            int book_id FK
+            int member_id FK
+            datetime reserved_at
+            enum status "active|fulfilled|cancelled"
+            datetime updated_at
+            int active_book_id UK "generated" }
+    LOANS { int loan_id PK
+            int book_id FK
+            int member_id FK
+            int librarian_id FK
+            int reservation_id FK,UK
+            date loan_date
+            date due_date
+            date return_date
+            int active_book_id UK "generated" }

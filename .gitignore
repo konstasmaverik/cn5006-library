@@ -1,0 +1,7 @@
+# macOS
+.DS_Store
+# submission files (sent through Moodle, not part of the code)
+*.zip
+*.docx
+# runtime log
+prototype/logs/*.log
